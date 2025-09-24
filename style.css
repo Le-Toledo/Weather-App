@@ -1,0 +1,100 @@
+/* Reset básico */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: 'Roboto', sans-serif;
+  background: linear-gradient(to bottom, #6a11cb, #2575fc);
+  color: #fff;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+header { text-align: center; margin: 40px 20px 20px; }
+header h1 { font-size: 2.2rem; font-weight: 700; }
+.subtitle { color: rgba(255,255,255,0.8); margin-top: 8px; }
+
+main { width: 100%; max-width: 500px; padding: 0 20px; }
+
+.search-card {
+  display: flex;
+  margin-bottom: 20px;
+}
+.search-card input {
+  flex: 1;
+  padding: 12px 14px;
+  border-radius: 8px 0 0 8px;
+  border: none;
+  font-size: 1rem;
+}
+.search-card button {
+  padding: 12px 20px;
+  border: none;
+  background: linear-gradient(to right, #ffcc33, #ff6600);
+  color: #fff;
+  font-weight: 700;
+  border-radius: 0 8px 8px 0;
+  cursor: pointer;
+  transition: 0.3s;
+}
+.search-card button:hover { opacity: 0.9; }
+
+.hidden { display: none; }
+#error {
+  text-align: center;
+  background: rgba(255,0,0,0.2);
+  padding: 10px;
+  border-radius: 8px;
+  margin-bottom: 15px;
+}
+
+/* Card de clima */
+.weather-card {
+  background: rgba(255,255,255,0.2);
+  backdrop-filter: blur(10px);
+  padding: 20px;
+  border-radius: 16px;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+  text-align: center;
+
+  /* Animação */
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.5s ease, transform 0.5s ease;
+}
+
+.weather-card.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.weather-top {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  justify-content: center;
+  margin-bottom: 20px;
+}
+
+.weather-top img {
+  width: 80px;
+  height: 80px;
+  border-radius: 12px;
+  object-fit: cover;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+}
+
+#icon {
+  width: 50px;
+  height: 50px;
+}
+
+.weather-details p { margin: 6px 0; font-weight: 500; }
+
+footer { margin: 40px 0; opacity: 0.8; }
+
+/* Responsivo */
+@media (max-width: 420px) {
+  .weather-top { flex-direction: column; }
+  .weather-top img { width: 60px; height: 60px; }
+}
